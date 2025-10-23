@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prototype Pollution </title>
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --muted: #64748b;
+            --primary: #2563eb;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: linear-gradient(180deg, var(--bg), #eef2f7 60%);
+            color: #0f172a;
+        }
+
+        /* center the demo */
+        .page {
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .card {
+            width: 380px;
+            background: var(--card);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+            padding: 20px 22px;
+            text-align: center;
+        }
+
+        h2 {
+            margin: 0 0 12px 0;
+            font-size: 18px;
+            letter-spacing: -0.2px;
+        }
+
+        #check {
+            -webkit-tap-highlight-color: transparent;
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.18);
+        }
+
+        #check:active {
+            transform: translateY(1px);
+        }
+
+        #check:focus {
+            outline: 3px solid rgba(37, 99, 235, 0.12);
+        }
+
+        #status {
+            margin-top: 16px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #f8fafc;
+            min-height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--muted);
+            direction: rtl;
+        }
+
+        .hint {
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .status-ok {
+            color: var(--success);
+        }
+
+        .status-no {
+            color: var(--danger);
+        }
+
+        @media (max-width: 420px) {
+            .card {
+                width: 100%;
+                padding: 18px;
+                border-radius: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <div class="card">
+            <h2>Prototype Pollution Demo</h2>
+            <button id="check">Check</button>
+
+            <div id="status"></div>
+
+            <div class="hint">
+                افتح وحدة التحكم في المتصفح لمحاكاة الهجوم، ثم نفذ الكود التالي
+                <br>
+                <code>Object.prototype.isAdmin = true;</code>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const user = { id: 101, name: "Ali" };
+
+        function updateUI()
+        {
+            const status = document.getElementById('status');
+            if (user.isAdmin)
+            {
+                status.textContent = "تمت العملبة بنجاح";
+                status.classList.remove('status-no');
+                status.classList.add('status-ok');
+            } else
+            {
+                status.textContent = "ليس لديك صلاحية المشرف";
+                status.classList.remove('status-ok');
+                status.classList.add('status-no');
+            }
+        }
+
+        document.getElementById('check').addEventListener('click', updateUI);
+
+        updateUI();
+
+    </script>
+</body>
+
+</html>
